@@ -23,10 +23,11 @@ dotenv.config();
 
 const app = express();
 
-aapp.use(
+app.use(
   cors({
     origin: [
       "http://localhost:5173",
+      "http://localhost:5175",
       "https://chapter-memory-museum.onrender.com",
     ],
     credentials: true,
