@@ -23,13 +23,16 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "http://localhost:5175",
-  ],
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:5175",
+      "https://chapter-memory-museum.vercel.app",
+    ],
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 app.use(cookieParser());
@@ -47,7 +50,6 @@ app.use("/api/story", storyRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/scrapbook", scrapbookRoutes);
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
-
 
 const PORT = process.env.PORT || 5000;
 
