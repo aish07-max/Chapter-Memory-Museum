@@ -24,7 +24,11 @@ dotenv.config();
 const app = express();
 
 app.use(cors({
-  origin: process.env.CLIENT_URL,
+  origin: [
+    "http://localhost:5173",
+    "http://localhost:5175",
+    process.env.CLIENT_URL
+  ],
   credentials: true,
 }));
 
