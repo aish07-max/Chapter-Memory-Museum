@@ -23,12 +23,11 @@ dotenv.config();
 
 const app = express();
 
-app.use(
+aapp.use(
   cors({
     origin: [
       "http://localhost:5173",
-      "http://localhost:5175",
-      "https://chapter-memory-museum.vercel.app",
+      "https://chapter-memory-museum.onrender.com",
     ],
     credentials: true,
   })
